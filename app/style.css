@@ -1,0 +1,130 @@
+/* AngkaNusa — original design: deep teal + warm amber on paper white.
+   System font stack only; no webfonts, no network requests. */
+
+:root {
+  --teal: #0e7a5f;
+  --teal-dark: #0a5c48;
+  --ink: #14332e;
+  --muted: #5c6f68;
+  --line: #dfe7e2;
+  --paper: #fbfaf6;
+  --card: #ffffff;
+  --amber: #e8a13a;
+  --coral: #d95d39;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--teal-dark); }
+
+.site-head {
+  background: var(--ink);
+  color: #f2f7f4;
+  padding: 14px 20px 0;
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand-name { font: 700 26px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .5px; }
+.brand-name em { color: var(--amber); font-style: normal; }
+.brand-tag { font-size: 13px; color: #b9cdc4; }
+
+.nav { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; }
+.nav a {
+  color: #dcebe4;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 9px 9px 0 0;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.nav a:hover { background: #1e463c; }
+.nav a.active { background: var(--paper); color: var(--ink); font-weight: 650; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 26px 20px 40px; }
+
+.page-head h1 {
+  font: 700 34px/1.15 Georgia, "Times New Roman", serif;
+  margin: 4px 0 6px;
+}
+.page-head p { color: var(--muted); max-width: 640px; margin: 0 0 22px; font-size: 17px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px 12px;
+}
+.kpi-label { margin: 0 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.kpi-value { margin: 0; font: 700 30px/1.1 Georgia, serif; color: var(--teal-dark); }
+.kpi-sub { margin: 4px 0 0; font-size: 14px; }
+.kpi-note { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+.panel h2 { font: 700 21px/1.25 Georgia, serif; margin: 0 0 4px; }
+.panel-sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.panel canvas { width: 100%; display: block; }
+.src { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.duo .panel { margin-bottom: 22px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
+
+.insight ol { margin: 8px 0 0; padding-left: 20px; }
+.insight li { margin-bottom: 8px; }
+
+.toolbar { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; }
+.toolbar input, .toolbar select {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: #f2f7f3; }
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 18px 20px 26px;
+  color: var(--muted);
+  font-size: 13.5px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.site-foot strong { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  .page-head h1 { font-size: 27px; }
+  .kpi-value { font-size: 25px; }
+  main { padding: 20px 14px 32px; }
+  .panel { padding: 14px 14px; }
+}
+@media (max-width: 430px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .brand-name { font-size: 22px; }
+}
